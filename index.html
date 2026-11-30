@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vocab Quest"><meta name="theme-color" content="#58a700"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><title>Vocab Quest</title>
+<style>
+:root{--bg:#f7f7f2;--card:#fff;--tx:#1f2937;--mu:#6b7280;--bd:#e0e0d8;--pr:#58a700;--prd:#3f7d00;--er:#e5484d;--erb:#fdecec;--okb:#e8f7d4;--ac:#1c7ed6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131a1f;--card:#1e2830;--tx:#eef2f5;--mu:#9aa7b2;--bd:#34424d;--pr:#7ac70c;--prd:#4f9000;--er:#ff6b70;--erb:#3a2024;--okb:#22351a;--ac:#5aa9f0}}
+:root[data-theme="dark"]{--bg:#131a1f;--card:#1e2830;--tx:#eef2f5;--mu:#9aa7b2;--bd:#34424d;--pr:#7ac70c;--prd:#4f9000;--er:#ff6b70;--erb:#3a2024;--okb:#22351a;--ac:#5aa9f0}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.app{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:28px;margin:8px 0 4px}p.s{color:var(--mu);margin:0 0 16px}
+.btn{display:block;width:100%;padding:14px;border:2px solid var(--bd);border-bottom-width:4px;border-radius:14px;background:var(--card);color:var(--tx);font:700 15px inherit;font-family:inherit;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;margin:8px 0}
+.btn.p{background:var(--pr);border-color:var(--prd);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{display:inline-block;width:auto;padding:6px 12px;font-size:12px;margin:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.x{background:none;border:0;font-size:22px;color:var(--mu);cursor:pointer}
+.bar{flex:1;height:14px;border-radius:9px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--pr);width:0;transition:width .3s}
+.q{font-size:20px;font-weight:700;margin:0 0 14px}
+.big{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:18px;font-size:19px;margin-bottom:14px;text-align:center}
+.big b{font-size:26px}.bl{display:inline-block;min-width:70px;border-bottom:3px solid var(--mu);color:transparent}
+.spk{border:0;background:var(--ac);color:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;margin:4px}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;border:2px solid var(--bd);border-bottom-width:4px;border-radius:14px;background:var(--card);color:var(--tx);font:600 16px inherit;font-family:inherit;cursor:pointer}
+.opt.ok{background:var(--okb);border-color:var(--pr)}.opt.no{background:var(--erb);border-color:var(--er)}.opt:disabled{cursor:default}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{padding:12px 8px;font-size:14px;text-align:center;margin:0 0 8px}.m.sel{border-color:var(--ac);background:var(--card);box-shadow:0 0 0 2px var(--ac) inset}.m.done{opacity:.35}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:14px;padding:14px;border-radius:14px}.fb.ok{background:var(--okb)}.fb.no{background:var(--erb)}.fb .t{font-weight:800;font-size:18px}
+.row{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}.row>div{flex:1}.row small{color:var(--mu);display:block}
+.sc{font-size:48px;text-align:center;margin:10px 0}details{margin:12px 0}summary{cursor:pointer;font-weight:700;padding:8px 0}
+html{-webkit-text-size-adjust:100%}body{min-height:100dvh;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}.app{padding:16px 16px 48px}
+.btn{font-weight:700;font-size:15px;min-height:48px}.btn.sm{font-size:12px;min-height:36px}.opt{font-weight:600;font-size:16px;min-height:48px}.opt.m{font-size:14px}
+.sl,.tl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.tile{min-width:44px;height:50px;border:2px solid var(--bd);border-bottom-width:4px;border-radius:12px;background:var(--card);color:var(--tx);font-family:inherit;font-weight:700;font-size:22px;text-transform:uppercase;cursor:pointer}.tile.slot{background:transparent;border-style:dashed}.tile:disabled{opacity:.25}.tile.ok{background:var(--okb);border:2px solid var(--pr)}.tile.no{background:var(--erb);border:2px solid var(--er)}.gap{width:16px}
+</style></head><body><div class="app" id="app"></div>
+<script>
+const W=[
+["dealer","a person or business that buys and sells goods, especially cars","I bought this used car from a trusted [dealer]."],
+["retain","to keep something; to continue to remember it","I read a lot, but I don’t [retain] much after a week."],
+["reveal","to show or make known something that was hidden","The photos [reveal] how much the city has changed."],
+["preference","a greater liking for one thing over another","Do you have a [preference] between coffee and tea?"],
+["attempt","an effort to do something difficult","This is my second [attempt] at baking sourdough."],
+["in relative terms","when compared with something else","[In relative terms], rent here is still cheaper than in Jakarta."],
+["precise","exact and accurate in every detail","I can’t remember the [precise] date, but it was June."],
+["impressionist","relating to a style of painting that captures light and mood with loose brushstrokes","We saw some [impressionist] paintings at the gallery."],
+["bulk of","the largest part of something","I spent the [bulk of] my weekend studying."],
+["vibrant","full of life, energy and bright color","My neighborhood has a [vibrant] night market."],
+["humanitarian","concerned with helping people who are suffering","They sent [humanitarian] aid to the affected area."],
+["troops","soldiers, especially in a large group","Peacekeeping [troops] were deployed to the region."],
+["tedious","boring because it is long or repetitive","Filling in the same form five times is [tedious]."],
+["distressing","causing worry, sadness or pain","Hearing about the layoffs was really [distressing]."],
+["isolation","the state of being alone or separate from others","Working from home alone sometimes makes me feel a bit of [isolation]."],
+["rely on","to depend on someone or something","I [rely on] my phone alarm to wake up every morning."],
+["adviser","a person who gives expert guidance","She asked her academic [adviser] about changing majors."],
+["poverty","the state of having very little money","Many charities work to reduce [poverty] in rural areas."],
+["amassed","gathered a large amount of something over time","I’ve [amassed] way too many unread PDFs on my laptop."],
+["granddaughter","the daughter of your son or daughter","Her [granddaughter] visits her every Sunday."],
+["Welshman","a man who comes from Wales","He’s a [Welshman], so he has a distinct accent."],
+["fortune","a very large amount of money","That watch must have cost a [fortune]."],
+["inheritance","money or property received from someone who has died","She used her [inheritance] to buy a house."],
+["wealthiest","having the most money and possessions","He is one of the [wealthiest] men in Asia."],
+["upbringing","the way a child is raised and taught","We all have different [upbringing]s, which shapes how we talk."],
+["deep sense","a strong, heartfelt feeling of something","She has a [deep sense] of responsibility toward her team."],
+["philanthropic","giving money and effort to help others","They run a [philanthropic] foundation for education."],
+["rigorously","in a very careful and strict way","All new medicines are [rigorously] tested."],
+["geared toward","designed or intended for a particular group","This workshop is [geared toward] beginners."],
+["pursuit","an activity you spend your time doing","Running is my favorite [pursuit] outside of work."],
+["governess","a woman employed to teach children in their home","In period dramas, a [governess] teaches and looks after the children."],
+["roughly","approximately; not exactly","It takes [roughly] 20 minutes to walk there."],
+["coincide with","to happen at the same time as something else","My holiday [coincided with] the exam week."],
+["beyond (one’s) means","too expensive for what you can afford","Buying a new car right now is [beyond my means]."],
+["upheaval","a sudden, big change that causes disorder; turmoil","There was a lot of [upheaval] at the office after the merger."],
+["venue","the place where an event happens","Have we booked the [venue] for the event yet?"]];
+const $=s=>document.querySelector(s),A=$('#app');
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const plain=s=>s.replace(/[\[\]]/g,''),hi=s=>s.replace(/\[(.*?)\]/,'<b>$1</b>'),bk=s=>s.replace(/\[(.*?)\]/,'<span class="bl">$1</span>');
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+let saved=[];try{saved=JSON.parse(localStorage.getItem('vq_saved')||'[]')}catch(e){}
+const store=()=>{try{localStorage.setItem('vq_saved',JSON.stringify(saved))}catch(e){}};
+const isS=i=>saved.includes(i);
+function tog(i){saved=isS(i)?saved.filter(x=>x!==i):[...saved,i];store()}
+const T=['d2w','w2d','blank','listen'];
+let S;
+function mk(w,prev){const o=T.filter(t=>t!==prev);return{t:'q',w,type:o[Math.random()*o.length|0]}}
+function start(mode,ids,rv){
+ const q=[];const g=sh(ids);if(mode==='type')g.forEach(w=>q.push({t:'t',w}));else
+ for(let i=0;i<g.length;i+=6){const c=g.slice(i,i+6);c.forEach(w=>q.push(mk(w)));if(c.length>1)q.push({t:'m',ids:c})}
+ S={mode,ids,rv,q,total:q.length,done:0,wrong:new Set(),first:new Set(),right:0,asked:0};
+ render();
+}
+function home(){
+ const sv=saved.map(i=>`<div class="row"><button class="spk" onclick="say(W[${i}][0])">🔊</button><div><b>${W[i][0]}</b><small>${W[i][1]}</small></div><button class="btn sm" onclick="tog(${i});home()">Remove</button></div>`).join('');
+ A.innerHTML=`<h1>🎯 Vocab Quest</h1><p class="s">${W.length} words · multiple choice, matching and listening</p>
+ <button class="btn p" onclick="start('all',W.map((_,i)=>i))">Start practice (all ${W.length} words)</button>
+ <button class="btn" ${saved.length?'':'disabled'} onclick="start('review',[...saved])">Review saved words (${saved.length})</button>
+ <button class="btn p" style="background:var(--ac);border-color:var(--ac)" onclick="start('type',W.map((_,i)=>i))">⌨️ Typing practice (all ${W.length} words)</button>
+ <button class="btn" ${saved.length?'':'disabled'} onclick="start('type',[...saved],true)">Typing: saved words (${saved.length})</button>
+ <details ${saved.length?'open':''}><summary>🔖 Saved words (${saved.length})</summary>${sv||'<p class="s">Words you get wrong can be saved here for next time.</p>'}</details>
+ <details><summary>📚 All words</summary>${W.map((w,i)=>`<div class="row"><button class="spk" onclick="say(W[${i}][0])">🔊</button><div><b>${w[0]}</b><small>${w[1]}</small></div></div>`).join('')}</details>`;
+}
+function head(){return `<div class="top"><button class="x" onclick="if(confirm('Quit this lesson?'))home()" aria-label="Quit">✕</button><div class="bar"><i style="width:${S.done/S.total*100}%"></i></div></div>`}
+function render(){
+ const it=S.q[0];if(!it)return results();
+ if(it.t==='m')return match(it);
+ if(it.t==='t')return typ(it);
+ const w=W[it.w];
+ if(!it.opts)it.opts=sh([it.w,...sh(W.map((_,i)=>i).filter(i=>i!==it.w)).slice(0,3)]);
+ let p,b;
+ if(it.type==='d2w'){p='Which word matches this meaning?';b=`<div class="big">${w[1]}</div>`}
+ else if(it.type==='w2d'){p='What does this word mean?';b=`<div class="big"><b>${w[0]}</b><br><button class="spk" onclick="say(W[${it.w}][0])">🔊</button></div>`}
+ else if(it.type==='blank'){p='Complete the sentence';b=`<div class="big">${bk(w[2])}</div>`}
+ else{p='Listen and choose the word you hear';b=`<div class="big"><button class="spk" style="width:70px;height:70px;font-size:32px" onclick="say(W[${it.w}][0])">🔊</button></div>`}
+ const def=it.type==='w2d';
+ A.innerHTML=head()+`<p class="q">${p}</p>${b}${it.opts.map(i=>`<button class="opt" data-i="${i}">${def?W[i][1]:W[i][0]}</button>`).join('')}<div id="fb"></div>`;
+ A.querySelectorAll('.opt').forEach(o=>o.onclick=()=>pick(+o.dataset.i));
+ if(it.type==='w2d'||it.type==='listen')say(w[0]);
+}
+function pick(i){
+ const it=S.q[0],ok=i===it.w;
+ A.querySelectorAll('.opt').forEach(o=>{o.disabled=true;const k=+o.dataset.i;if(k===it.w)o.classList.add('ok');else if(k===i)o.classList.add('no')});
+ const w=W[it.w];
+ if(!S.first.has(it.w)){S.first.add(it.w);S.asked++;if(ok)S.right++}
+ if(ok){S.done++;S.q.shift();if(S.mode==='review'&&!S.wrong.has(it.w)&&isS(it.w)){tog(it.w)}}
+ else{S.wrong.add(it.w);S.q.shift();S.q.push(mk(it.w,it.type))}
+ say(it.type==='blank'?plain(w[2]):w[0]);
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="t">${ok?'Correct! 🎉':'Not quite'}</div><p><b>${w[0]}</b>: ${w[1]}</p><p><i>${hi(w[2])}</i></p>
+ <div style="display:flex;gap:8px">${ok?'':`<button class="btn sm" id="sv" style="flex:0 0 auto">${isS(it.w)?'✓ Saved':'🔖 Save for later'}</button>`}<button class="btn p" style="margin:0" id="nx">Continue</button></div></div>`;
+ const s=$('#sv');if(s)s.onclick=()=>{tog(it.w);s.textContent=isS(it.w)?'✓ Saved':'🔖 Save for later'};
+ $('#nx').onclick=render;
+}
+function match(it){
+ const L=sh(it.ids),R=sh(it.ids);let sel=null,left=it.ids.length;
+ A.innerHTML=head()+`<p class="q">Match each word with its meaning</p><div class="cols"><div>${L.map(i=>`<button class="opt m" data-s="l" data-i="${i}">${W[i][0]}</button>`).join('')}</div><div>${R.map(i=>`<button class="opt m" data-s="r" data-i="${i}">${W[i][1]}</button>`).join('')}</div></div>`;
+ A.querySelectorAll('.m').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('done'))return;const i=+b.dataset.i;
+  if(b.dataset.s==='l'){A.querySelectorAll('.m[data-s=l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;say(W[i][0]);return}
+  if(!sel)return;
+  if(+sel.dataset.i===i){[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done','ok')});sel=null;if(!--left){S.done++;S.q.shift();setTimeout(render,700)}}
+  else{S.wrong.add(+sel.dataset.i);S.wrong.add(i);[sel,b].forEach(x=>{x.classList.add('no','shake');setTimeout(()=>x.classList.remove('no','shake'),400)})}
+ });
+}
+function typ(it){
+ const w=W[it.w],ans=w[0].toLowerCase().replace(/[^a-z ]/g,''),L=ans.replace(/ /g,'').split('');
+ if(!it.tl){let s,n=0;do{s=sh(L)}while(L.length>1&&s.join('')===L.join('')&&++n<9);it.tl=s}
+ const pk=[];let lock=false;
+ A.innerHTML=head()+`<p class="q">Arrange the letters to spell the word</p><div class="big">${w[1]}<br><button class="spk" onclick="say(W[${it.w}][0])">🔊</button><div style="font-size:15px;color:var(--mu)">${bk(w[2])}</div></div><div id="sl" class="sl"></div><div id="tl" class="tl"></div><button class="btn p" id="ck">Check</button><div id="fb"></div>`;
+ const draw=()=>{
+  let k=0;
+  $('#sl').innerHTML=[...ans].map(c=>{if(c===' ')return '<span class="gap"></span>';const x=k++;return `<button class="tile slot" data-k="${x}">${pk[x]!==undefined?it.tl[pk[x]]:''}</button>`}).join('');
+  $('#tl').innerHTML=it.tl.map((c,j)=>`<button class="tile" data-j="${j}" ${pk.includes(j)?'disabled':''}>${c}</button>`).join('');
+  $('#ck').disabled=pk.length<L.length;
+  $('#sl').querySelectorAll('.slot').forEach(b=>b.onclick=()=>{if(pk[+b.dataset.k]!==undefined){pk.splice(+b.dataset.k,1);draw()}});
+  $('#tl').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(pk.length<L.length){pk.push(+b.dataset.j);draw()}});
+ };
+ const check=()=>{
+  lock=true;const ok=pk.map(j=>it.tl[j]).join('')===L.join('');
+  $('#ck').remove();
+  $('#sl').querySelectorAll('.slot').forEach(b=>{b.classList.add(ok?'ok':'no');b.onclick=null});
+  $('#tl').querySelectorAll('.tile').forEach(b=>b.onclick=null);
+  if(!S.first.has(it.w)){S.first.add(it.w);S.asked++;if(ok)S.right++}
+  S.q.shift();
+  if(ok){S.done++;if(S.rv&&!S.wrong.has(it.w)&&isS(it.w))tog(it.w)}else{S.wrong.add(it.w);S.q.push({t:'t',w:it.w})}
+  say(w[0]);
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="t">${ok?'Correct! 🎉':'Not quite'}</div><p><b>${w[0]}</b>: ${w[1]}</p><p><i>${hi(w[2])}</i></p><div style="display:flex;gap:8px">${ok?'':`<button class="btn sm" id="sv" style="flex:0 0 auto">${isS(it.w)?'✓ Saved':'🔖 Save for later'}</button>`}<button class="btn p" style="margin:0" id="nx">Continue</button></div></div>`;
+  const s=$('#sv');if(s)s.onclick=()=>{tog(it.w);s.textContent=isS(it.w)?'✓ Saved':'🔖 Save for later'};
+  $('#nx').onclick=render;
+ };
+ $('#ck').onclick=check;
+ document.onkeydown=e=>{
+  if(!$('#tl'))return;
+  if(lock){if(e.key==='Enter'){const n=$('#nx');if(n)n.click()}return}
+  if(e.key==='Enter'){if(pk.length===L.length)check();return}
+  if(e.key==='Backspace')pk.pop();
+  else if(/^[a-z]$/i.test(e.key)){const j=it.tl.findIndex((c,i)=>c===e.key.toLowerCase()&&!pk.includes(i));if(j>=0&&pk.length<L.length)pk.push(j)}
+  else return;
+  draw();
+ };
+ draw();
+}
+function results(){
+ const wr=[...S.wrong],pct=S.asked?Math.round(S.right/S.asked*100):100;
+ A.innerHTML=`<h1 style="text-align:center">Lesson complete!</h1><div class="sc">${pct>=80?'🏆':'💪'} ${pct}%</div><p class="s" style="text-align:center">${S.right} of ${S.asked} correct on the first try</p>
+ ${wr.length?`<details open><summary>Words to practice (${wr.length})</summary>${wr.map(i=>`<div class="row"><button class="spk" onclick="say(W[${i}][0])">🔊</button><div><b>${W[i][0]}</b><small>${W[i][1]}</small></div><button class="btn sm" data-sv="${i}">${isS(i)?'✓ Saved':'🔖 Save'}</button></div>`).join('')}</details>
+ <button class="btn" id="all">Save all mistakes</button>`:'<p class="s" style="text-align:center">No mistakes. Perfect! 🎉</p>'}
+ <button class="btn p" onclick="start(S.mode,S.rv||S.mode==='review'?[...saved]:S.ids,S.rv)" ${(S.mode==='review'||S.rv)&&!saved.length?'disabled':''}>Practice again</button><button class="btn" onclick="home()">Home</button>`;
+ A.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sv;tog(i);b.textContent=isS(i)?'✓ Saved':'🔖 Save'});
+ const a=$('#all');if(a)a.onclick=()=>{wr.forEach(i=>{if(!isS(i))saved.push(i)});store();results();$('#all')&&($('#all').textContent='✓ All saved')};
+}
+home();
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+</script></body></html>
